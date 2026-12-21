@@ -808,7 +808,7 @@ bool CCSBot::IsHurrying() const
 // Return true if it is the early, "safe", part of the round
 bool CCSBot::IsSafe() const
 {
-	if (CSGameRules()->IsFreezePeriod())
+	if (TheCSBots()->IsFreezePeriod())
 		return false;
 	
 	if (TheCSBots()->GetElapsedRoundTime() < m_safeTime)
