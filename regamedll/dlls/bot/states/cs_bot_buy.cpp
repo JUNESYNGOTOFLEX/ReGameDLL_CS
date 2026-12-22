@@ -262,12 +262,12 @@ void BuyState::OnUpdate(CCSBot *me)
 			me->Reload();
 			me->ResetStuckMonitor();
 #endif
-			return;
+			//return;
 		}
 
 		me->Idle();
 
-#ifdef REGAMEDLL_FIXES
+#ifndef REGAMEDLL_FIXES
 		return;
 #endif
 	}
@@ -275,7 +275,7 @@ void BuyState::OnUpdate(CCSBot *me)
 	// is the bot spawned outside of a buy zone?
 	if (!(me->m_signals.GetState() & SIGNAL_BUY))
 	{
-		//m_doneBuying = true;
+		m_doneBuying = true;
 		UTIL_DPrintf("%s bot spawned outside of a buy zone (%d, %d, %d)\n", (me->m_iTeam == CT) ? "CT" : "Terrorist", int(me->pev->origin.x), int(me->pev->origin.y), int(me->pev->origin.z));
 		return;
 	}
@@ -534,7 +534,7 @@ void BuyState::OnUpdate(CCSBot *me)
 				me->ClientCommand("defuser");
 			}
 
-			//m_doneBuying = true;
+			m_doneBuying = true;
 		}
 	}
 }
