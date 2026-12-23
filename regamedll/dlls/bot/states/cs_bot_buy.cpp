@@ -262,12 +262,12 @@ void BuyState::OnUpdate(CCSBot *me)
 			me->Reload();
 			me->ResetStuckMonitor();
 #endif
-			return;
+			//return;
 		}
 
 		me->Idle();
 
-#ifdef REGAMEDLL_FIXES
+#ifndef REGAMEDLL_FIXES
 		return;
 #endif
 	}
